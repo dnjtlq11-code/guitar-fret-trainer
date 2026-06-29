@@ -1,0 +1,147 @@
+.ntn {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Find the Note: 찾을 음 — 강아지 간식(뼈다귀) 아이콘, 지판 아래 가운데 */
+.ftn-target {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 110px;
+}
+
+.note-badge {
+  position: relative;
+  width: 126px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: drop-shadow(0 5px 7px rgba(0, 0, 0, 0.25));
+}
+
+.treat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-18deg); /* 뼈다귀만 왼쪽 대각선으로 기울임 (글자는 똑바로) */
+}
+
+.nb-text {
+  position: relative; /* 뼈다귀 위에 글자 */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  color: #5a3a1e;
+}
+
+.nb-main {
+  font-size: 30px;
+  font-weight: 900;
+}
+
+.nb-alt {
+  font-size: 13px;
+  font-weight: 700;
+  opacity: 0.65;
+  margin-top: 1px;
+}
+
+.ntn-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ntn-exit {
+  border: none;
+  background: #fff;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 18px;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+  color: #4a2e1d;
+}
+
+.ntn-prompt {
+  flex: 1;
+  font-size: 18px;
+  font-weight: 700;
+  color: #4a2e1d;
+}
+
+.ntn-prompt.ok {
+  color: #2f8a4f;
+}
+
+.ntn-prompt.no {
+  color: #c4453b;
+}
+
+.ntn-progress {
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.7;
+  color: #4a2e1d;
+  white-space: nowrap;
+}
+
+/* 결과 화면 */
+.result {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 48px 20px;
+  text-align: center;
+  color: #4a2e1d;
+}
+
+.result-emoji {
+  font-size: 56px;
+}
+
+.result h2 {
+  margin: 0;
+  font-size: 26px;
+}
+
+.result p {
+  margin: 0;
+  opacity: 0.8;
+}
+
+.result-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.btn-primary,
+.btn-ghost {
+  padding: 10px 20px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 700;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: #e0962a;
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.btn-ghost {
+  background: #fff;
+  color: #6b4a32;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+}

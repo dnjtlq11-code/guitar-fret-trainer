@@ -1,0 +1,198 @@
+.fretboard-wrap {
+  --row: 40px; /* 현 간격(=행 높이). 튜닝 정렬·더블닷 간격 계산에도 사용 */
+  display: flex;
+  align-items: center; /* 보드를 더 큰 헤드스톡 안에서 세로 중앙 정렬 */
+  padding: 14px 0;
+}
+
+/* 헤드스톡 (장식, 일부만 크롭) — 너트에 바로 붙어 넥이 이어지도록.
+   width:height = viewBox(60:280) 비율과 일치시켜 왜곡 방지 + 줄감개 포스트가 현과 정렬 */
+.headstock {
+  flex: none;
+  width: 72px;
+  /* 보드(280)보다 위아래로 40px씩 크게 = 360. viewBox(72:360) 비율과 일치 → 왜곡 방지 */
+  height: calc(7 * var(--row) + 80px);
+  margin-right: -1px; /* 너트(헤드스톡 내부)와 보드를 빈틈 없이 연결 */
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.35));
+}
+
+.headstock-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.fretboard {
+  flex: 1; /* 튜닝 열 옆 남은 폭을 모두 채움 */
+  min-width: 0; /* flex 자식이 줄어들 수 있게 → 횡스크롤 동작 */
+  overflow-x: auto; /* 12프렛에서 좁아지면 횡스크롤 (기획서 5절) */
+}
+
+.board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--fret-count), minmax(46px, 1fr));
+  grid-template-rows: repeat(6, var(--row));
+  /* 위/아래 여백 = 반 행. 바깥 현 여백을 현 간격과 같게 맞춤 */
+  padding: calc(var(--row) / 2) 0;
+  min-width: 600px;
+
+  /* 로즈우드(붉은 갈색) + 결(넥 방향=가로 결) */
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.05) 0 3px,
+      rgba(255, 255, 255, 0.025) 3px 9px
+    ),
+    linear-gradient(180deg, #6e4327 0%, #5b3620 50%, #492b18 100%);
+
+  /* 너트는 헤드스톡 SVG가 담당 (줄이 끊김 없이 이어지도록). 긴 변 바인딩 없음 */
+  border-radius: 0 3px 3px 0;
+  box-shadow:
+    0 10px 22px rgba(0, 0, 0, 0.4),
+    inset 0 0 18px rgba(0, 0, 0, 0.4);
+}
+
+.cell {
+  position: relative;
+}
+
+/* 프렛 와이어: 밝은 은색 금속. 셀 높이 전체를 채워 세로로 끊김 없이 이어짐 (줄 아래에 깔림) */
+.cell::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 3px;
+  background: linear-gradient(90deg, #8f8f8f, #fcfcfc 45%, #d2d2d2 60%, #888);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+/* 현(줄): 위(고음 e)=얇은 은색, 아래(저음 E)=굵은 브론즈. 프렛 위로 지나가 끊김 없이 보임 */
+.cell::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: calc(2px + (var(--str) - 1) * 0.7px); /* 1번 얇게 → 6번 굵게 */
+  transform: translateY(-50%);
+  border-radius: 2px;
+  /* 기본: 은색 플레인 줄 (1·2·3번) */
+  background: linear-gradient(180deg, #f2f2f2, #c0c0c0 55%, #969696);
+  /* 헤드스톡 줄 그림자와 톤 맞춤 */
+  box-shadow: 0 2.5px 3px rgba(0, 0, 0, 0.72), 0 1px 1px rgba(0, 0, 0, 0.45);
+  z-index: 2;
+}
+
+/* 와운드(저음측 4·5·6번) — 브론즈 + 감긴 결 텍스처 */
+.cell.wound::before {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.22) 0 1px,
+      rgba(255, 255, 255, 0.18) 1px 2px,
+      rgba(0, 0, 0, 0) 2px 4px
+    ),
+    linear-gradient(180deg, #f0cf86, #c99a40 55%, #9a7327);
+}
+
+/* 잠금 구역: 흐리게 */
+.cell.locked {
+  opacity: 0.22;
+}
+
+/* Find the Note: 강조 안 된 줄은 흐리게 */
+.cell.dim {
+  opacity: 0.32;
+}
+
+/* Find the Note: 클릭 가능한 프렛 (터치 영역 = 셀 전체) */
+.cell.clickable {
+  cursor: pointer;
+}
+.cell.clickable:hover {
+  background: rgba(255, 255, 255, 0.09);
+}
+
+/* Find the Note 피드백 마커 (정답=초록 / 오답=빨강) */
+.fb {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 3;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+}
+.fb.correct {
+  background: radial-gradient(circle at 35% 30%, #8fe6ad, #3fae6a 70%, #2f8a4f);
+}
+.fb.wrong {
+  background: radial-gradient(circle at 35% 30%, #f3aaa4, #e0594f 70%, #c4453b);
+}
+
+/* 출제 마커 — 흰 원 안 검은 강아지 발바닥 (Pick 테마) */
+.dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='13 15 74 74' fill='%23222222'><ellipse cx='24' cy='44' rx='9' ry='13' transform='rotate(-28 24 44)'/><ellipse cx='42' cy='30' rx='9' ry='14' transform='rotate(-8 42 30)'/><ellipse cx='58' cy='30' rx='9' ry='14' transform='rotate(8 58 30)'/><ellipse cx='76' cy='44' rx='9' ry='13' transform='rotate(28 76 44)'/><path d='M50,49 C40,49 33,58 30,68 C27,78 36,89 50,89 C64,89 73,78 70,68 C67,58 60,49 50,49 Z'/></svg>")
+      center / 88% no-repeat,
+    #ffffff;
+  z-index: 3;
+  animation: paw-pulse 1.4s ease-in-out infinite;
+}
+
+/* 흰 원 외곽 노란 글로우 — 반짝이도록 펄스 */
+@keyframes paw-pulse {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(1);
+    box-shadow: 0 0 6px 1px rgba(245, 197, 66, 0.7), 0 2px 5px rgba(0, 0, 0, 0.45);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 0 14px 5px rgba(245, 197, 66, 0.95), 0 2px 5px rgba(0, 0, 0, 0.45);
+  }
+}
+
+/* 인레이 오버레이: 보드와 동일한 열 격자로 정렬 */
+.inlays {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--fret-count), minmax(46px, 1fr));
+  align-items: center;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.inlay-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 12프렛 더블닷: 두 점을 2·3현 사이와 4·5현 사이로 벌림 (표준 옥타브 마커).
+   점 중심 간격 = 2현 = 2*--row. gap = 그 간격 - 점 지름(11px). */
+.inlay-slot.double {
+  gap: calc(2 * var(--row) - 11px);
+}
+
+/* 흰색 인레이 점 */
+.inlay {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fffefb, #efe9da 70%, #d7ccb4);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}

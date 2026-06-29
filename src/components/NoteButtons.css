@@ -1,0 +1,59 @@
+.note-buttons {
+  display: flex;
+  flex-wrap: wrap; /* 좁으면 순서 유지한 채 다음 줄로 */
+  gap: 6px;
+  user-select: none;
+}
+
+.key {
+  flex: 1 1 64px; /* 동일 비율, 최소 폭 64px */
+  height: 60px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.1;
+  background: #fffdf8;
+  color: #4a2e1d;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+  transition: transform 0.06s, filter 0.1s;
+}
+
+.key:active:not(:disabled) {
+  transform: translateY(2px);
+}
+
+.key:disabled {
+  cursor: default;
+}
+
+.key .main {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.key .alt {
+  font-size: 9px;
+  opacity: 0.6;
+}
+
+/* 샤프(반음) — 색으로 구분 */
+.key.accidental {
+  background: #e8dcc6;
+  color: #5a4632;
+}
+
+/* 피드백 강조 */
+.key.correct {
+  background: #4caf6a;
+  color: #fff;
+}
+
+.key.wrong {
+  background: #e0594f;
+  color: #fff;
+}
